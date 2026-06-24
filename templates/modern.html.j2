@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="{{ cv.language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ cv.personal_info.first_name }} {{ cv.personal_info.last_name }} - CV</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .contact-item i {
+            font-size: 1.1rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Column - Main Content */
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--secondary-color);
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .experience-header h3 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .experience-header .company {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .experience-dates {
+            text-align: right;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .experience-location {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .experience-description {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .achievements {
+            margin-left: 20px;
+        }
+
+        .achievement {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .achievement:before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .experience-skills {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .experience-skills span {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 20px;
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .education-header h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .education-institution {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .education-dates {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .education-details {
+            font-size: 0.95rem;
+            color: #555;
+            margin-left: 20px;
+        }
+
+        .education-details p {
+            margin-bottom: 5px;
+        }
+
+        /* Projects */
+        .project-item {
+            margin-bottom: 20px;
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .project-header h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .project-url {
+            font-size: 0.9rem;
+        }
+
+        .project-url a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .project-url a:hover {
+            text-decoration: underline;
+        }
+
+        .project-description {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .project-technologies {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .project-technologies span {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        /* Right Column - Sidebar */
+        .sidebar {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Summary */
+        .summary {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Skills */
+        .skills-category {
+            margin-bottom: 20px;
+        }
+
+        .skills-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .skills-category-title {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .skill-name {
+            font-size: 0.9rem;
+        }
+
+        .skill-level {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+        }
+
+        /* Progress Bar for Skills */
+        .skill-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .skill-progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .skill-level-beginner .skill-progress-bar {
+            width: 25%;
+            background: #95a5a6;
+        }
+
+        .skill-level-intermediate .skill-progress-bar {
+            width: 50%;
+            background: #3498db;
+        }
+
+        .skill-level-advanced .skill-progress-bar {
+            width: 75%;
+            background: #2ecc71;
+        }
+
+        .skill-level-expert .skill-progress-bar {
+            width: 100%;
+            background: #e74c3c;
+        }
+
+        /* Profile Photo */
+        .profile-photo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-photo img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--secondary-color);
+            object-fit: cover;
+        }
+
+        /* Languages */
+        .languages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .language-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Custom Sections */
+        .custom-section {
+            margin-bottom: 20px;
+        }
+
+        .custom-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .custom-section-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .custom-section-content p {
+            margin-bottom: 10px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+            }
+
+            .header {
+                background: var(--primary-color);
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .sidebar {
+                background: var(--dark-color);
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .main-content {
+                display: block;
+            }
+
+            .sidebar {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .sidebar {
+                padding: 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{ cv.personal_info.first_name }} {{ cv.personal_info.last_name }}</h1>
+            {% if cv.personal_info.summary %}
+                <p class="subtitle">{{ cv.personal_info.summary }}</p>
+            {% endif %}
+            <div class="contact-info">
+                {% if cv.personal_info.email %}
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:{{ cv.personal_info.email }}">{{ cv.personal_info.email }}</a>
+                    </div>
+                {% endif %}
+                {% if cv.personal_info.phone %}
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>{{ cv.personal_info.phone }}</span>
+                    </div>
+                {% endif %}
+                {% if cv.personal_info.linkedin %}
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <a href="{{ cv.personal_info.linkedin }}" target="_blank">LinkedIn</a>
+                    </div>
+                {% endif %}
+                {% if cv.personal_info.github %}
+                    <div class="contact-item">
+                        <i class="fab fa-github"></i>
+                        <a href="{{ cv.personal_info.github }}" target="_blank">GitHub</a>
+                    </div>
+                {% endif %}
+                {% if cv.personal_info.portfolio %}
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <a href="{{ cv.personal_info.portfolio }}" target="_blank">Portfolio</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Column -->
+            <div class="content">
+                <!-- Experience Section -->
+                {% if cv.experiences %}
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-briefcase"></i>
+                            Expérience Professionnelle
+                        </h2>
+                        {% for exp in cv.experiences %}
+                            <div class="experience-item">
+                                <div class="experience-header">
+                                    <div>
+                                        <h3>{{ exp.position }}</h3>
+                                        <div class="company">{{ exp.company }}</div>
+                                    </div>
+                                    <div class="experience-dates">
+                                        {{ exp.start_date }} - 
+                                        {% if exp.end_date %}{{ exp.end_date }}{% else %}Présent{% endif %}
+                                    </div>
+                                </div>
+                                {% if exp.location %}
+                                    <div class="experience-location">{{ exp.location }}</div>
+                                {% endif %}
+                                {% if exp.description %}
+                                    <p class="experience-description">{{ exp.description }}</p>
+                                {% endif %}
+                                {% if exp.achievements %}
+                                    <div class="achievements">
+                                        {% for achievement in exp.achievements %}
+                                            <div class="achievement">{{ achievement }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                {% if exp.skills %}
+                                    <div class="experience-skills">
+                                        <strong>Compétences:</strong>
+                                        {% for skill in exp.skills %}
+                                            <span>{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Education Section -->
+                {% if cv.educations %}
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            Formation
+                        </h2>
+                        {% for edu in cv.educations %}
+                            <div class="education-item">
+                                <div class="education-header">
+                                    <h3>{{ edu.degree }}</h3>
+                                    <span class="education-dates">
+                                        {{ edu.start_date }} - 
+                                        {% if edu.end_date %}{{ edu.end_date }}{% else %}Présent{% endif %}
+                                    </span>
+                                </div>
+                                <div class="education-institution">{{ edu.institution }}</div>
+                                <div class="education-details">
+                                    <p><strong>Domaine:</strong> {{ edu.field_of_study }}</p>
+                                    {% if edu.gpa %}
+                                        <p><strong>Moyenne:</strong> {{ edu.gpa }}</p>
+                                    {% endif %}
+                                    {% if edu.honors %}
+                                        <p><strong>Distinctions:</strong> {{ edu.honors }}</p>
+                                    {% endif %}
+                                    {% if edu.courses %}
+                                        <p><strong>Cours pertinents:</strong> {{ edu.courses|join(', ') }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Projects Section -->
+                {% if cv.projects %}
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-project-diagram"></i>
+                            Projets
+                        </h2>
+                        {% for project in cv.projects %}
+                            <div class="project-item">
+                                <div class="project-header">
+                                    <h3>{{ project.name }}</h3>
+                                    {% if project.url %}
+                                        <div class="project-url">
+                                            <a href="{{ project.url }}" target="_blank">
+                                                <i class="fas fa-external-link-alt"></i> Voir
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <p class="project-description">{{ project.description }}</p>
+                                {% if project.technologies %}
+                                    <div class="project-technologies">
+                                        <strong>Technologies:</strong>
+                                        {% for tech in project.technologies %}
+                                            <span>{{ tech }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                {% if project.achievements %}
+                                    <div class="achievements">
+                                        <strong>Réalisations:</strong>
+                                        {% for achievement in project.achievements %}
+                                            <div class="achievement">{{ achievement }}</div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Custom Sections -->
+                {% for section in cv.sections %}
+                    <div class="section">
+                        <h2 class="section-title">{{ section.title }}</h2>
+                        <div class="custom-section-content">
+                            {% for content in section.content %}
+                                <p>{{ content }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <div class="sidebar">
+                {% if cv.personal_info.summary %}
+                    <div class="sidebar-section">
+                        <h2 class="sidebar-title">À propos</h2>
+                        <p class="summary">{{ cv.personal_info.summary }}</p>
+                    </div>
+                {% endif %}
+
+                {% if cv.skills %}
+                    <div class="sidebar-section">
+                        <h2 class="sidebar-title">Compétences</h2>
+                        {% for category, skills in cv.skills|groupby('category') %}
+                            <div class="skills-category">
+                                <h3 class="skills-category-title">{{ category }}</h3>
+                                {% for skill in skills %}
+                                    <div class="skill-item skill-level-{{ skill.level|lower }}">
+                                        <span class="skill-name">{{ skill.name }}</span>
+                                        <span class="skill-level">{{ skill.level }}</span>
+                                        <div class="skill-progress">
+                                            <div class="skill-progress-bar"></div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if cv.total_experience_years > 0 %}
+                    <div class="sidebar-section">
+                        <h2 class="sidebar-title">Résumé</h2>
+                        <div class="custom-section-content">
+                            <p><strong>Expérience totale:</strong> {{ cv.total_experience_years }} ans</p>
+                            <p><strong>Compétences totales:</strong> {{ cv.all_skills|length }}</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
